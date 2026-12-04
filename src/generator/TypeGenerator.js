@@ -60,6 +60,7 @@ export function generateTypes(tree, config) {
     * JavaScript modules may produce TS7016 warnings.
     * Currently despite the warnings it works as intended and IntelliSense remains available.
     * JavaScript declarations will be improved in future releases of NexusJS.
+    * - Update this issue may be resolved, If it occurs again please make a bug report on it.
     */
    `
     );

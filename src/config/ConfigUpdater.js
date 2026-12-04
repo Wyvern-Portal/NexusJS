@@ -27,6 +27,10 @@ export function updateJSConfig(config) {
 
     jsConfig.compilerOptions ??= {};
 
+    jsConfig.compilerOptions.jsx ??= 'react-jsx';
+    jsConfig.compilerOptions.allowJs ??= true;
+    jsConfig.compilerOptions.noEmit ??= true;
+
     jsConfig.compilerOptions.paths ??= {};
 
     for (const key of Object.keys(jsConfig.compilerOptions.paths)) {
@@ -56,6 +60,10 @@ export function updateTSConfig(config) {
     }
 
     tsConfig.compilerOptions ??= {};
+
+    tsConfig.compilerOptions.jsx ??= 'react-jsx';
+    tsConfig.compilerOptions.allowJs ??= true;
+    tsConfig.compilerOptions.noEmit ??= true;
 
     tsConfig.compilerOptions.paths ??= {};
 

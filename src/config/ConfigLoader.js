@@ -70,6 +70,9 @@ function generateDefaultConfigFile() {
 export function generateDefaultTsConfig(config) {
     return JSON.stringify({
         compilerOptions: {
+            "jsx": 'react-jsx',
+            "allowJs": true,
+            "noEmit": true,
             paths: {
                 [config.namespaceAlias]: [
                     `./${config.outputDirectory}/index.generated.js`
@@ -82,6 +85,9 @@ export function generateDefaultTsConfig(config) {
 export function generateDefaultJsConfig(config) {
     return JSON.stringify({
         compilerOptions: {
+            "jsx": 'react-jsx',
+            "allowJs": true,
+            "noEmit": true,
             paths: {
                 [config.namespaceAlias]: [
                     `./${config.outputDirectory}/index.generated.js`
