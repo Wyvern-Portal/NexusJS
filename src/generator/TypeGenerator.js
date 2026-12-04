@@ -9,7 +9,7 @@
 /**
  * @Imports
  */
-import { getNamespaceName } from "../utils/NamespaceHelper.js";
+import { getNamespaceName } from "../utils/NexusHelper.js";
 
 export function buildTypeTree(node, indent = 1) {
     const lines = [];
@@ -37,7 +37,7 @@ export function buildTypeTree(node, indent = 1) {
 
     for (const file of node.files) {
 
-        const importPath = file.relativePath.replace(/\\/g, '/');
+        const importPath = file.relativePath.replace(/\\/g, '/').replace(/\.(js|jsx|ts|tsx)$/i, '');
 
         lines.push(
             `${tabs}${file.name}: typeof import('../${importPath}');`
@@ -50,6 +50,19 @@ export function buildTypeTree(node, indent = 1) {
 export function generateTypes(tree, config) {
 
     const lines = [];
+
+    lines.push(
+   `/**
+    * AUTO GENERATED FILE
+    * DO NOT EDIT
+    *
+    * NOTE:
+    * JavaScript modules may produce TS7016 warnings.
+    * Currently despite the warnings it works as intended and IntelliSense remains available.
+    * JavaScript declarations will be improved in future releases of NexusJS.
+    */
+   `
+    );
 
     lines.push(
         `export declare const ${config.rootNamespace}: {`

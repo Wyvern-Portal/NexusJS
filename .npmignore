@@ -8,6 +8,9 @@ build/
 # NexusJS generated files
 nexusjs/
 
+# Package Archives
+*.tgz
+
 # Logs
 *.log
 
@@ -33,6 +36,3 @@ coverage/
 # Temporary
 tmp/
 temp/
-
-# Assets
-Assets/

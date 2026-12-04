@@ -7,10 +7,16 @@
  */
 
 /**
+ * @Imports
+ */
+import { getRelativeImportPath } from '../utils/NexusHelper.js';
+
+/**
  * @Functions
  */
 
-export function generateImports(tree) {
+
+export function generateImports(tree, config) {
 
     const lines = [];
 
@@ -18,8 +24,10 @@ export function generateImports(tree) {
 
         for (const file of node.files) {
 
+            const importPath = getRelativeImportPath(config, file);
+
             lines.push(
-                `export * from '../${file.fullPath.replace(/\\/g, '/')}';`
+                `export * from '${importPath.startsWith('.') ? importPath : './' + importPath}';`
             );
 
         }

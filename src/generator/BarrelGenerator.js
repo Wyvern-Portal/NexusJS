@@ -12,7 +12,7 @@
 import fs from 'fs';
 import path from 'path';
 import { BARREL_TEMPLATE } from "../template/BarrelTemplate.js";
-import { getNamespaceName } from "../utils/NamespaceHelper.js";
+import { getNamespaceName } from "../utils/NexusHelper.js";
 
 /**
  * @Functions
@@ -57,9 +57,11 @@ function generateBarrel(tree, namespacePath) {
 
     for (const file of tree.files) {
 
+        const namespaceName = getNamespaceName(file.name);
+
         const relativeImport = path.relative(namespacePath, file.fullPath).replace(/\\/g, '/');
 
-        lines.push(`export * as ${file.name} from '${relativeImport.startsWith('.') ? relativeImport : './' + relativeImport}';`);
+        lines.push(`export * as ${namespaceName} from '${relativeImport.startsWith('.') ? relativeImport : './' + relativeImport}';`);
     }
 
     for (const folder in tree.folders) {

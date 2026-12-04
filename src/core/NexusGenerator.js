@@ -183,7 +183,7 @@ export async function runBuild() {
         '[NEXUSJS] Generating Imports'
     )
 
-    const imports = generateImports(tree);
+    const imports = generateImports(tree, config);
 
     fs.writeFileSync(path.join(config.outputDirectory, 'imports.generated.js'), imports)
 
@@ -211,7 +211,7 @@ export async function runBuild() {
         '[NEXUSJS] Generating Aliases'
     )
 
-    const aliases = generateAliases(tree);
+    const aliases = generateAliases(tree, config);
 
     fs.writeFileSync(path.join(config.outputDirectory, 'aliases.generated.js'), aliases)
 

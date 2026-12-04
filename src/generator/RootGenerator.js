@@ -7,6 +7,11 @@
  */
 
 /**
+ * @Imports
+ */
+import { getNamespaceName } from "../utils/NexusHelper.js";
+
+/**
  * @Functions
  */
 
@@ -35,10 +40,20 @@ export function generateRootNamespace(tree, config) {
 
     for (const folder in tree.folders) {
 
-        const namespaceName = folder.charAt(0).toUpperCase() + folder.slice(1);
+        const namespaceName = getNamespaceName(folder);
 
         lines.push(
             `import * as ${namespaceName} from '${getNamespaceImportPath(config, folder)}';`
+        );
+
+    }
+
+    for (const file of tree.files) {
+
+        const namespaceName = getNamespaceName(file.name);
+
+        lines.push(
+            `import * as ${namespaceName} from '../${file.fullPath.replace(/\\/g, '/')}';`
         );
 
     }
@@ -51,7 +66,17 @@ export function generateRootNamespace(tree, config) {
 
     for (const folder in tree.folders) {
 
-        const namespaceName = folder.charAt(0).toUpperCase() + folder.slice(1);
+        const namespaceName = getNamespaceName(folder);
+
+        lines.push(
+            `    ${namespaceName},`
+        );
+
+    }
+
+    for (const file of tree.files) {
+
+        const namespaceName = getNamespaceName(file.name);
 
         lines.push(
             `    ${namespaceName},`

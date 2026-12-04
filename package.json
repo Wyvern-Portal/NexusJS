@@ -23,18 +23,14 @@
     "vite",
     "generator"
   ],
-  
   "bin": {
-    "nexusjs": "./bin/nexus.js"
+    "nexusjs": "bin/nexus.js"
   },
-
   "main": "./src/index.js",
-
   "files": [
     "src",
     "bin",
     "README.MD",
     "LICENSE"
   ]
-
 }

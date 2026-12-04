@@ -58,7 +58,7 @@ export default {
 
     barrels: {
         enabled: true,
-        target: 'generated'
+        target: 'virtual'
     },
 
     imports: {
@@ -218,7 +218,7 @@ Nexus
 
 ### Namespace IntelliSense
 
-![Nexus Namespace IntelliSense](.//Assets/Nexus-Showcase.png)
+![Nexus Namespace IntelliSense](https://github.com/Wyvern-Portal/NexusJS/blob/main/Assets/Nexus-Showcase.png?raw=true)
 
 NexusJS automatically discovers nested namespaces and exported members.
 
@@ -226,7 +226,7 @@ NexusJS automatically discovers nested namespaces and exported members.
 
 ### Alias Imports
 
-![Nexus Alias Import](.//Assets/Nexus-Showcase-3.png)
+![Nexus Alias Import](https://github.com/Wyvern-Portal/NexusJS/blob/main/Assets/Nexus-Showcase-3.png?raw=true)
 
 Aliases provide simple access to modules without deep import chains.
 
@@ -234,7 +234,7 @@ Aliases provide simple access to modules without deep import chains.
 
 ### Direct Import Access
 
-![Nexus Direct Import Access](.//Assets/Nexus-Showcase-2.png)
+![Nexus Direct Import Access](https://github.com/Wyvern-Portal/NexusJS/blob/main/Assets/Nexus-Showcase.png?raw=true)
 
 Functions, Classes and More can be imported directly when minimal syntax is perferred.
 
