@@ -1,0 +1,66 @@
+/**
+ * @file TypeGenerator.js
+ * @description NexusJS Type Definition Generator
+ * @author Dragonoid
+ * @version 0.1.0
+ * @copyright 2026 wyvernportal.org
+ */
+
+/**
+ * @Imports
+ */
+import { getNamespaceName } from "../utils/NamespaceHelper.js";
+
+export function buildTypeTree(node, indent = 1) {
+    const lines = [];
+    const tabs = '    '.repeat(indent);
+
+    for (const folder in node.folders) {
+
+        const namespaceName = getNamespaceName(folder);
+
+        lines.push(
+            `${tabs}${namespaceName}: {`
+        );
+
+        lines.push(
+            ...buildTypeTree(
+                node.folders[folder],
+                indent + 1
+            )
+        );
+
+        lines.push(
+            `${tabs}};`
+        );
+    }
+
+    for (const file of node.files) {
+
+        const importPath = file.relativePath.replace(/\\/g, '/');
+
+        lines.push(
+            `${tabs}${file.name}: typeof import('../${importPath}');`
+        );
+    }
+
+    return lines;
+}
+
+export function generateTypes(tree, config) {
+
+    const lines = [];
+
+    lines.push(
+        `export declare const ${config.rootNamespace}: {`
+    );
+
+    lines.push(
+        ...buildTypeTree(tree)
+    );
+
+    lines.push('};');
+
+    return lines.join('\n');
+
+}

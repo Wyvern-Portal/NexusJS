@@ -1,0 +1,40 @@
+{
+  "name": "nexusjs",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "NexusJS is a project created to allow for better namespace and import generation for cleaner code and less pain when dealing with larger projects.",
+  "author": "Dragonoid",
+  "license": "MIT",
+  "homepage": "https://github.com/Wyvern-Portal/NexusJS",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wyvern-Portal/NexusJS.git"
+  },
+  "bugs": {
+    "Url": "https://github.com/Wyvern-Portal/NexusJS/issues"
+  },
+  "keywords": [
+    "namespace",
+    "aliases",
+    "imports",
+    "typescript",
+    "javascript",
+    "react",
+    "vite",
+    "generator"
+  ],
+  
+  "bin": {
+    "nexusjs": "./bin/nexus.js"
+  },
+
+  "main": "./src/index.js",
+
+  "files": [
+    "src",
+    "bin",
+    "README.MD",
+    "LICENSE"
+  ]
+
+}

@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/ 
+
+# Build Output
+dist/
+build/
+
+# NexusJS generated files
+nexusjs/
+
+# Logs
+*.log
+
+#Enviorment Files
+.evn
+.env.*
+
+# IDE
+.vscode/
+.idea
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# NPM
+npm-debug.log
+package-lock.json
+
+# Coverage
+coverage/
+
+# Temporary
+tmp/
+temp/
+
+# Package
+*.tgz
