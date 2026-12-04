@@ -30,7 +30,7 @@ NexusJS resolves this by generating namespaces, aliases and direct imports autom
 ---
 
 ```bash
-npm install nexusjs
+npm i @wyvernportal/nexusjs
 ```
 
 ### 2. Setup a Config for Nexus JS - (Opptional)
