@@ -56,16 +56,6 @@ export default {
 
     namespaceTreeFile: 'nexus-tree.json',
 
-    barrels: {
-        enabled: true,
-        target: 'virtual'
-    },
-
-    imports: {
-        enabled: true,
-        flatten: true
-    },
-
     fileExtensions: [
         '.js',
         '.jsx',
