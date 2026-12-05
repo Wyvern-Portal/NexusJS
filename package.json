@@ -1,6 +1,6 @@
 {
   "name": "@wyvernportal/nexusjs",
-  "version": "0.1.1s",
+  "version": "0.1.2",
   "type": "module",
   "description": "NexusJS is a project created to allow for better namespace and import generation for cleaner code and less pain when dealing with larger projects.",
   "author": "Dragonoid",

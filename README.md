@@ -6,7 +6,7 @@ Generate namespaces, aliases and imports automatically from your project structu
 
 NexusJS creates a virtual namespace layer for JavaScript, TypeScript, React and Vite applications without modifying your source tree.
 
-Everything is generated into a dedicated NexusJS workspace, keeping your source tree clean and clutter free.
+Everything is generated into a dedicated NexusJS workspace, keeping your source tree clean and clutter-free.
 
 ## Why NexusJS?
 
@@ -30,10 +30,10 @@ NexusJS resolves this by generating namespaces, aliases and direct imports autom
 ---
 
 ```bash
-npm i @wyvernportal/nexusjs
+npm install @wyvernportal/nexusjs
 ```
 
-### 2. Setup a Config for Nexus JS - (Opptional)
+### 2. Setup a Config for Nexus JS - (Optional)
 
 > If a `nexus.config.js` file does not exist, NexusJS will automatically create one using the default configuration settings.
 
@@ -78,21 +78,23 @@ export default {
 ### 3. Generate your namespace logic with NexusJS
 
 ```bash
-nexusjs build
+npx nexusjs build
 ```
 
-### 4. NexusJS will generate the namespace and nesscery configuraitons
+### 4. NexusJS will generate the namespace and necessary configurations
 
 Generate Structure:
 
 ```text
 nexusjs/
 ├── namespace/
+├── aliases.generated.json
+├── aliases.generated.js
+├── imports.generated.js
+├── index.generated.js
+└── nexus-tree.json
 ├── Nexus.generated.js
 ├── Nexus.generated.d.ts
-├── imports.generated.js
-├── aliases.generated.js
-├── index.generated.js
 └── vite.alias.js
 ```
 
@@ -120,7 +122,7 @@ export default defineConfig({
 });
 ```
 
-### 6. You are done, NexusJS should not be fully set up
+### 6. You are done, NexusJS should be fully set up
 
 If you have any issues after this and the package does not appear to be working correctly, Please feel free to create an issue on the project repo.
 
@@ -226,7 +228,7 @@ Aliases provide simple access to modules without deep import chains.
 
 ![Nexus Direct Import Access](https://github.com/Wyvern-Portal/NexusJS/blob/main/Assets/Nexus-Showcase.png?raw=true)
 
-Functions, Classes and More can be imported directly when minimal syntax is perferred.
+Functions, Classes and More can be imported directly when minimal syntax is preferred.
 
 ## Features
 
